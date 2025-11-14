@@ -1,24 +1,19 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import './app.css';
+import { useGame } from './hooks/useGame';
 
 function App() {
+  const { appRef, score, lose, message } = useGame()
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className='app'>
+      {lose && <div className='water' />}
+      <div className="score">
+        {message || score}
+      </div>
+      <button className='resetButton' onClick={() => window.location.reload()}>
+        Restart
+      </button>
+      <div ref={appRef} className="grid" />
     </div>
   );
 }
